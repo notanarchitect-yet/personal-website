@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>dott. geom. Massimo De Lotto – studio de lotto</title>
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#000;font:300 18px/1.45 "Helvetica Neue",Helvetica,Arial,sans-serif}
+main{max-width:440px;margin:auto;padding:32px 20px;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+.logo{width:100%;max-width:300px;height:auto;align-self:flex-start}
+h1{margin-top:56px;font-size:36px;font-weight:300;line-height:1.1}
+address{margin-top:24px;font-style:normal;font-size:16px}
+nav{margin-top:auto;padding-top:48px;display:flex;flex-direction:column;align-items:flex-start}
+a,button{display:block;width:100%;padding:15px 0;border:0;border-top:1px solid #000;background:none;color:#000;font:inherit;text-align:left;text-decoration:none;cursor:pointer}
+a:hover,button:hover{opacity:.5}
+a:focus-visible,button:focus-visible{outline:1px solid}
+#save{margin-top:40px;border-bottom:1px solid #000}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="Logo_massimo.png" alt="studio de lotto">
+  <h1><small style="display:block;font-size:18px">dott. geom.</small>Massimo De Lotto</h1>
+  <address>Viale Porpetto, 35<br>33054 Lignano Sabbiadoro (UD)</address>
+  <nav>
+    <a href="https://www.delotto.it" target="_blank" rel="noopener"><span>Sito</span></a>
+    <a href="mailto:info@delotto.it"><span>Email</span></a>
+    <a href="tel:+390431720751"><span>Telefono</span></a>
+    <a href="https://www.google.com/maps/search/?api=1&amp;query=Viale+Porpetto+35+Lignano+Sabbiadoro" target="_blank" rel="noopener"><span>Indirizzo</span></a>
+    <button id="save"><span>Salva contatto</span></button>
+  </nav>
+</main>
+<script>
+document.getElementById("save").onclick = () => {
+  const card = ["BEGIN:VCARD","VERSION:3.0","N:De Lotto;Massimo;;dott. geom.;","FN:dott. geom. Massimo De Lotto",
+    "ORG:studio de lotto","TEL;TYPE=WORK:+390431720751","EMAIL:info@delotto.it",
+    "ADR;TYPE=WORK:;;Viale Porpetto 35;Lignano Sabbiadoro;UD;33054;Italia",
+    "URL:https://www.delotto.it","END:VCARD"].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([card], {type: "text/vcard"}));
+  a.download = "Massimo-De-Lotto.vcf";
+  a.click();
+};
+</script>
+</body>
+</html>
