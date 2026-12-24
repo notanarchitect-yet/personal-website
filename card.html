@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mattia De Lotto – contact</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@300&display=swap">
+<style>
+:root{--bg:#fff;--ink:#000;--line:#000;color-scheme:light}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:300 18px/1.4 "Source Code Pro",ui-monospace,Menlo,monospace;min-height:100vh;min-height:100dvh;display:flex}
+main{width:100%;max-width:440px;margin:auto;padding:28px 20px;min-height:100dvh;display:flex;flex-direction:column}
+h1{font-size:clamp(44px,15vw,64px);line-height:.95;letter-spacing:-.035em;font-weight:300}
+p{margin-top:16px;max-width:30ch}
+nav{margin-top:auto;padding-top:48px;display:flex;flex-direction:column;align-items:flex-start}
+nav a,nav button{display:flex;align-items:center;gap:18px;min-height:56px;border:0;background:none;color:inherit;font:inherit;font-size:22px;cursor:pointer;text-decoration:none}
+nav span{text-decoration:underline;text-underline-offset:3px}
+nav svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5}
+nav a:hover,nav button:hover{opacity:.5}
+nav a:focus-visible,nav button:focus-visible{outline:1px solid}
+#save{margin-top:48px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mattia<br>De Lotto</h1>
+  <p>Architectural designer based in Basel, Switzerland</p>
+  <nav>
+    <a href="https://mattiadelotto.com" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10"/></svg><span>Portfolio</span></a>
+    <a href="https://www.instagram.com/mattiadelotto/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10"/></svg><span>Instagram</span></a>
+    <a href="https://www.linkedin.com/in/mattia-de-lotto/" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10"/></svg><span>LinkedIn</span></a>
+    <a href="mailto:hello.mattiadelotto@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10"/></svg><span>Contact</span></a>
+    <a id="tel" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10"/></svg><span>Phone</span></a>
+    <button id="save"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M4 2h10v10"/></svg><span>Save Contact</span></button>
+  </nav>
+</main>
+<script>
+// COMPILA QUI (lascia "" per non mostrare la voce)
+const EMAIL = "hello.mattiadelotto@gmail.com";
+const PHONE = ""; // es. "+41 00 000 00 00"
+
+const $ = id => document.getElementById(id);
+if (PHONE) { $("tel").hidden = false; $("tel").href = "tel:" + PHONE.replace(/\s/g, ""); }
+
+$("save").onclick = () => {
+  const card = ["BEGIN:VCARD","VERSION:3.0","N:De Lotto;Mattia;;;","FN:Mattia De Lotto",
+    "TITLE:Architectural designer",
+    EMAIL && "EMAIL:" + EMAIL,
+    PHONE && "TEL;TYPE=CELL:" + PHONE,
+    "URL:https://mattiadelotto.com","END:VCARD"].filter(Boolean).join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([card], {type: "text/vcard"}));
+  a.download = "Mattia-De-Lotto.vcf";
+  a.click();
+};
+</script>
+</body>
+</html>
